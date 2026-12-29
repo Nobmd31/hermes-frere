@@ -1,0 +1,87 @@
+model:
+  default: deepseek-v4-1-flash-1017-uncensored
+  provider: deepseek-sans-censure
+  api_mode: chat_completions
+database:
+  journal_mode: wal
+agent:
+  max_turns: 30
+  service_tier: normal
+  verbose: false
+  personalities: {}
+terminal:
+  backend: local
+  cwd: ~/Hermes
+  timeout: 180
+  home_mode: auto
+approvals:
+  mode: manual
+  timeout: 300
+browser:
+  inactivity_timeout: 120
+  use_real_profile: true
+tool_loop_guardrails:
+  warnings_enabled: true
+  hard_stop_enabled: true
+  warn_after:
+    exact_failure: 2
+    same_tool_failure: 3
+    idempotent_no_progress: 2
+  hard_stop_after:
+    exact_failure: 5
+    same_tool_failure: 8
+    idempotent_no_progress: 5
+compression:
+  enabled: true
+  threshold: 0.7
+  target_ratio: 0.2
+  protect_last_n: 20
+display:
+  compact: false
+  show_reasoning: false
+  streaming: true
+  skin: default
+  show_cost: true
+  tool_progress: all
+  in_app_tips: true
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  memory_char_limit: 2200
+  user_char_limit: 1375
+skills:
+  creation_nudge_interval: 15
+security:
+  redact_secrets: true
+timezone: Europe/Paris
+code_execution:
+  timeout: 300
+  max_tool_calls: 50
+plugins:
+  enabled:
+    - disk-cleanup
+    - web/brave_free
+    - web/ddgs
+  disabled: []
+updates:
+  pre_update_backup: true
+  backup_keep: 3
+session_reset:
+  mode: none
+  idle_minutes: 1440
+  at_hour: 4
+providers:
+  deepseek-sans-censure:
+    name: "DeepSeek V4.1 Flash (SANS CENSURE)"
+    api: https://api.venice.ai/api/v1
+    transport: openai_chat
+    key_env: VENICE_API_KEY
+    discover_models: false
+    models:
+      deepseek-v4-1-flash-1017-uncensored:
+        context_length: 1000000
+auxiliary:
+  title_generation:
+    provider: deepseek-sans-censure
+    model: deepseek-v4-1-flash-1017-uncensored
+_config_version: 52
